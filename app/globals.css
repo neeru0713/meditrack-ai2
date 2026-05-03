@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 20% 98%;
+    --foreground: 160 25% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 25% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 25% 8%;
+    --primary: 158 64% 35%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 15% 94%;
+    --secondary-foreground: 160 25% 20%;
+    --muted: 150 10% 95%;
+    --muted-foreground: 160 15% 45%;
+    --accent: 158 50% 92%;
+    --accent-foreground: 158 64% 25%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 150 15% 88%;
+    --input: 150 15% 88%;
+    --ring: 158 64% 35%;
+    --radius: 0.75rem;
+    --font-display: 'DM Serif Display', serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 160 25% 6%;
+    --foreground: 150 15% 95%;
+    --card: 160 20% 9%;
+    --card-foreground: 150 15% 95%;
+    --popover: 160 20% 9%;
+    --popover-foreground: 150 15% 95%;
+    --primary: 158 64% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 160 15% 15%;
+    --secondary-foreground: 150 15% 85%;
+    --muted: 160 15% 13%;
+    --muted-foreground: 150 10% 55%;
+    --accent: 158 30% 20%;
+    --accent-foreground: 158 50% 70%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 160 15% 20%;
+    --input: 160 15% 20%;
+    --ring: 158 64% 45%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-sm border border-white/60 shadow-sm;
+  }
+
+  .stat-card {
+    @apply relative overflow-hidden rounded-2xl p-6 bg-white border border-border/50 shadow-sm;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stat-card:hover {
+    @apply shadow-md;
+    transform: translateY(-2px);
+  }
+
+  .gradient-mesh {
+    background:
+      radial-gradient(ellipse at 20% 50%, hsla(158, 60%, 85%, 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, hsla(180, 50%, 85%, 0.3) 0%, transparent 40%),
+      radial-gradient(ellipse at 60% 80%, hsla(130, 40%, 88%, 0.3) 0%, transparent 40%);
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-muted-foreground transition-all duration-200;
+  }
+  .nav-link:hover {
+    @apply bg-accent text-accent-foreground;
+  }
+  .nav-link.active {
+    @apply bg-primary/10 text-primary font-semibold;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-2.5 rounded-xl border border-input bg-background text-sm transition-colors;
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold;
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold;
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/70 transition-all duration-200 border border-border;
+  }
+
+  .badge-status-normal { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium text-emerald-700 bg-emerald-100; }
+  .badge-status-warning { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium text-amber-700 bg-amber-100; }
+  .badge-status-critical { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium text-red-700 bg-red-100; }
+
+  .animate-in {
+    animation: fade-in 0.4s ease-out both;
+  }
+  .animate-in-delay-1 { animation-delay: 0.1s; }
+  .animate-in-delay-2 { animation-delay: 0.2s; }
+  .animate-in-delay-3 { animation-delay: 0.3s; }
+  .animate-in-delay-4 { animation-delay: 0.4s; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-muted-foreground/30; }
+
+/* Smooth page transitions */
+::view-transition-old(root) { animation: 200ms ease both fade-out; }
+::view-transition-new(root) { animation: 300ms ease both fade-in; }
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
